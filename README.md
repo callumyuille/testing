@@ -25,6 +25,7 @@ variable.
 | POST   | `/shorten` | Shorten a URL. Body: `{"url": "https://…"}` |
 | GET    | `/{code}`  | Redirect to the original URL             |
 | GET    | `/healthz` | Health check                             |
+| GET    | `/stats`   | Usage statistics (total URLs and hits)   |
 
 Example:
 

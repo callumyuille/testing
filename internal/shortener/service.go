@@ -40,9 +40,20 @@ func (s *Service) Shorten(rawURL string) (string, error) {
 	return code, nil
 }
 
-// Resolve returns the original URL for a short code.
+// Resolve returns the original URL for a short code and records the hit.
 func (s *Service) Resolve(code string) (string, error) {
-	return s.store.Get(code)
+	url, err := s.store.Get(code)
+	if err != nil {
+		return "", err
+	}
+	// Best-effort hit tracking; a failure here should not fail the redirect.
+	_ = s.store.IncrementHits(code)
+	return url, nil
+}
+
+// Stats returns aggregate usage statistics for the service.
+func (s *Service) Stats() (storage.Stats, error) {
+	return s.store.Stats()
 }
 
 func generateCode(n int) (string, error) {
