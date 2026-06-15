@@ -26,6 +26,8 @@ variable.
 | GET    | `/{code}`  | Redirect to the original URL             |
 | GET    | `/healthz` | Health check                             |
 
+All requests are logged with their method, path, status code, and latency.
+
 Example:
 
 ```sh
