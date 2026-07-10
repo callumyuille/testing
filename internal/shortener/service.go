@@ -40,9 +40,21 @@ func (s *Service) Shorten(rawURL string) (string, error) {
 	return code, nil
 }
 
-// Resolve returns the original URL for a short code.
+// Resolve returns the original URL for a short code and records the visit.
 func (s *Service) Resolve(code string) (string, error) {
-	return s.store.Get(code)
+	rawURL, err := s.store.Get(code)
+	if err != nil {
+		return "", err
+	}
+	if err := s.store.IncrHits(code); err != nil {
+		return "", fmt.Errorf("recording visit: %w", err)
+	}
+	return rawURL, nil
+}
+
+// Stats returns the number of times a short code has been visited.
+func (s *Service) Stats(code string) (int, error) {
+	return s.store.Hits(code)
 }
 
 func generateCode(n int) (string, error) {
