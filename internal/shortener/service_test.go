@@ -43,3 +43,30 @@ func TestResolveUnknownCode(t *testing.T) {
 		t.Error("expected error for unknown code, got nil")
 	}
 }
+
+func TestResolveRecordsHits(t *testing.T) {
+	svc := NewService(storage.NewMemoryStore())
+
+	code, err := svc.Shorten("https://example.com")
+	if err != nil {
+		t.Fatalf("Shorten returned error: %v", err)
+	}
+
+	if hits, _ := svc.Stats(code); hits != 0 {
+		t.Errorf("initial Stats = %d, want 0", hits)
+	}
+
+	for i := 0; i < 2; i++ {
+		if _, err := svc.Resolve(code); err != nil {
+			t.Fatalf("Resolve returned error: %v", err)
+		}
+	}
+
+	hits, err := svc.Stats(code)
+	if err != nil {
+		t.Fatalf("Stats returned error: %v", err)
+	}
+	if hits != 2 {
+		t.Errorf("Stats = %d, want 2", hits)
+	}
+}
