@@ -18,6 +18,13 @@ go run ./cmd/server
 The server listens on `:8080` by default; override with the `ADDR` environment
 variable.
 
+### Docker
+
+```sh
+docker build -t urlshort .
+docker run --rm -p 8080:8080 urlshort
+```
+
 ## API
 
 | Method | Path            | Description                                 |
