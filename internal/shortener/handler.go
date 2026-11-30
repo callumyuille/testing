@@ -30,7 +30,7 @@ func NewHandler(svc *Service) http.Handler {
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	})
-	return mux
+	return LoggingMiddleware(mux)
 }
 
 func handleShorten(svc *Service) http.HandlerFunc {

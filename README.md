@@ -27,6 +27,8 @@ variable.
 | GET    | `/{code}/stats` | Visit count for a short code                |
 | GET    | `/healthz`      | Health check                                |
 
+All requests are logged with their method, path, status code, and latency.
+
 Example:
 
 ```sh
